@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Naomi Weatherford | Frontend Designer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.1.0/css/all.css">
+    <link rel="stylesheet" href="https://public.codepenassets.com/css/normalize-5.0.0.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --secondary: #FF6584;
+            --accent: #36E2B3;
+            --dark: #2A2D3E;
+            --light: #F7F9FC;
+            --gray: #8C8E9A;
+            --shadow: 0 10px 30px rgba(108, 99, 255, 0.15);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .cv-card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 30px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .cv-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+
+        .cv-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(108, 99, 255, 0.25);
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary), #8580FF);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+        }
+
+        .profile-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            margin: 0 auto 20px;
+            overflow: hidden;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .header h2 {
+            font-size: 1.3rem;
+            font-weight: 400;
+            margin-bottom: 25px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 25px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 15px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+        }
+
+        .contact-item i {
+            color: var(--accent);
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        .section {
+            padding: 30px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--light);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+        }
+
+        .section-title i {
+            color: var(--secondary);
+            background: rgba(255, 101, 132, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* About Section */
+        .about-text {
+            line-height: 1.8;
+            text-align: justify;
+            font-size: 1.05rem;
+            color: #555;
+        }
+
+        /* Barras de habilidades */
+        .skills-bars {
+            margin-top: 10px;
+        }
+
+        .skill-bar-item {
+            margin-bottom: 25px;
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .skill-name {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1.05rem;
+            transition: var(--transition);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .skill-name:hover {
+            color: var(--primary);
+        }
+
+        .skill-name:hover .repo-icon {
+            opacity: 1;
+            transform: translateX(3px);
+        }
+
+        .repo-icon {
+            opacity: 0;
+            transition: var(--transition);
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .skill-percentage {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .skill-bar {
+            height: 12px;
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            width: 0;
+            transition: width 1.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+            position: relative;
+        }
+
+        .skill-progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Experience & Education */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            background: var(--light);
+            padding: 20px;
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        .timeline-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 25px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            border: 4px solid white;
+            box-shadow: 0 0 0 3px var(--accent);
+            z-index: 1;
+        }
+
+        .timeline-date {
+            font-size: 0.9rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-weight: 600;
+            background: rgba(108, 99, 255, 0.1);
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .timeline-subtitle {
+            font-size: 1rem;
+            color: var(--secondary);
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .timeline-description {
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        /* Languages */
+        .languages-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 15px;
+        }
+
+        .language-item {
+            background: var(--light);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .language-item:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .language-item:hover .language-level {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .language-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .language-level {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Interests */
+        .interests-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .interest-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 100px;
+            padding: 20px 10px;
+            background: var(--light);
+            border-radius: 15px;
+            transition: var(--transition);
+        }
+
+        .interest-item:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-8px) scale(1.05);
+        }
+
+        .interest-item i {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .interest-item:hover i {
+            color: white;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--dark), #1a1c2b);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.95rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-5px) rotate(10deg);
+        }
+
+        /* Media Queries */
+        @media (min-width: 768px) {
+            .header {
+                display: flex;
+                align-items: center;
+                text-align: left;
+                padding: 50px 40px;
+            }
+
+            .profile-img {
+                margin: 0 40px 0 0;
+                flex-shrink: 0;
+            }
+
+            .header-content {
+                flex: 1;
+            }
+
+            .contact-info {
+                justify-content: flex-start;
+            }
+
+            .main-content {
+                grid-template-columns: 2fr 1fr;
+            }
+
+            .section {
+                padding: 40px;
+            }
+
+            .section-full {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 30px 20px;
+            }
+
+            .profile-img {
+                width: 130px;
+                height: 130px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .header h2 {
+                font-size: 1.1rem;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .contact-item {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .section {
+                padding: 25px 20px;
+            }
+
+            .languages-container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .interests-container {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="cv-card">
+            <header class="header">
+                <div class="profile-img">
+                    <img src="https://i.postimg.cc/3x3QzSGq/naomi-weatherford.jpg" alt="Naomi Weatherford">
+                </div>
+                <div class="header-content">
+                    <h1>Naomi Weatherford</h1>
+                    <h2>Frontend Web Designer</h2>
+                    <div class="tagline">Creating digital experiences that users love</div>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>astronaomical@gmail.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>123-456-7890</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Provo, Utah</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="main-content">
+                <div class="left-column">
+                    <section class="section">
+                        <h2 class="section-title"><i class="fas fa-user"></i> About Me</h2>
+                        <p class="about-text">
+                            I'm a passionate web designer for Fiserv, specializing in creating beautiful, functional web experiences. 
+                            With expertise in web design, graphic design, and UX, I love turning complex problems into simple, 
+                            intuitive designs. When I'm not coding, you'll find me exploring art galleries, reading design books, 
+                            or hiking in the beautiful Utah mountains. I believe good design is not just about how it looks, 
+                            but how it works and makes people feel.
+                        </p>
+                    </section>
+
+                    <section class="section">
+                        <h2 class="section-title"><i class="fas fa-briefcase"></i> Experience</h2>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-date">Apr 2018 - Present</div>
+                                <h3 class="timeline-title">Technical Consultant - Web Design</h3>
+                                <div class="timeline-subtitle">Fiserv</div>
+                                <p class="timeline-description">
+                                    Leading web design initiatives for financial technology solutions. Collaborating with 
+                                    cross-functional teams to create responsive, accessible, and user-friendly interfaces 
+                                    that improve customer experience and drive business results.
+                                </p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">Jan 2018 - Apr 2018</div>
+                                <h3 class="timeline-title">Web Designer</h3>
+                                <div class="timeline-subtitle">Lynden</div>
+                                <p class="timeline-description">
+                                    Designed and implemented responsive website layouts, created visual elements, and 
+                                    optimized user interfaces for better performance and usability across all devices.
+                                </p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">Aug 2017 - Dec 2017</div>
+                                <h3 class="timeline-title">Intern - Web Design</h3>
+                                <div class="timeline-subtitle">Lynden</div>
+                                <p class="timeline-description">
+                                    Assisted senior designers in creating website mockups, developed HTML/CSS components, 
+                                    and participated in user testing sessions to gather feedback and improve designs.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="section">
+                        <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Education</h2>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-date">Jan 2016 - Apr 2018</div>
+                                <h3 class="timeline-title">Bachelor of Science in Web Design and Development</h3>
+                                <div class="timeline-subtitle">BYU-Idaho</div>
+                                <p class="timeline-description">
+                                    Focused on front-end development, user experience design, and responsive web design principles. 
+                                    Graduated with honors and completed a senior project on accessible web design.
+                                </p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">Sept 2014 - Dec 2015</div>
+                                <h3 class="timeline-title">Computer Science</h3>
+                                <div class="timeline-subtitle">Edmonds Community College</div>
+                                <p class="timeline-description">
+                                    Completed foundational courses in programming, algorithms, and data structures that 
+                                    provided a strong technical background for web development.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="right-column">
+                    <section class="section">
+                        <h2 class="section-title"><i class="fas fa-code"></i> Tech Skills</h2>
+                        <div class="skills-bars">
+                            <div class="skill-bar-item">
+                                <div class="skill-info">
+                                    <a href="https://github.com/astronaomical/html-projects" target="_blank" class="skill-name">
+                                        HTML5 <span class="repo-icon">↗</span>
+                                    </a>
+                                    <span class="skill-percentage">95%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="95"></div>
+                                </div>
+                            </div>
+                            <div class="skill-bar-item">
+                                <div class="skill-info">
+                                    <a href="https://github.com/astronaomical/css-projects" target="_blank" class="skill-name">
+                                        CSS3 & SCSS <span class="repo-icon">↗</span>
+                                    </a>
+                                    <span class="skill-percentage">90%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="90"></div>
+                                </div>
+                            </div>
+                            <div class="skill-bar-item">
+                                <div class="skill-info">
+                                    <a href="https://github.com/astronaomical/javascript-projects" target="_blank" class="skill-name">
+                                        JavaScript <span class="repo-icon">↗</span>
+                                    </a>
+                                    <span class="skill-percentage">75%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="75"></div>
+                                </div>
+                            </div>
+                            <div class="skill-bar-item">
+                                <div class="skill-info">
+                                    <a href="https://github.com/astronaomical/react-projects" target="_blank" class="skill-name">
+                                        React <span class="repo-icon">↗</span>
+                                    </a>
+                                    <span class="skill-percentage">70%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="70"></div>
+                                </div>
+                            </div>
+                            <div class="skill-bar-item">
+                                <div class="skill-info">
+                                    <a href="https://github.com/astronaomical/vue-projects" target="_blank" class="skill-name">
+                                        Vue.js <span class="repo-icon">↗</span>
+                                    </a>
+                                    <span class="skill-percentage">65%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="65"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="section">
+                        <h2 class="section-title"><i class="fas fa-palette"></i> Design Skills</h2>
+                        <div class="skills-bars">
+                            <div class="skill-bar-item">
+                                <div class="skill-info">
+                                    <span class="skill-name">Illustrator</span>
+                                    <span class="skill-percentage">90%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="90"></div>
+                                </div>
+                            </div>
+                            <div class="skill-bar-item">
+                                <div class="skill-info">
+                                    <span class="skill-name">Photoshop</span>
+                                    <span class="skill-percentage">85%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="85"></div>
+                                </div>
+                            </div>
+                            <div class="skill-bar-item">
+                                <div class="skill-info">
+                                    <span class="skill-name">Figma</span>
+                                    <span class="skill-percentage">80%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="80"></div>
+                                </div>
+                            </div>
+                            <div class="skill-bar-item">
+                                <div class="skill-info">
+                                    <span class="skill-name">InDesign</span>
+                                    <span class="skill-percentage">75%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="75"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="section">
+                        <h2 class="section-title"><i class="fas fa-language"></i> Languages</h2>
+                        <div class="languages-container">
+                            <div class="language-item">
+                                <div class="language-name">English</div>
+                                <div class="language-level">Native</div>
+                            </div>
+                            <div class="language-item">
+                                <div class="language-name">Spanish</div>
+                                <div class="language-level">Intermediate</div>
+                            </div>
+                            <div class="language-item">
+                                <div class="language-name">French</div>
+                                <div class="language-level">Basic</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="section">
+                        <h2 class="section-title"><i class="fas fa-star"></i> Interests</h2>
+                        <div class="interests-container">
+                            <div class="interest-item">
+                                <i class="fas fa-palette"></i>
+                                <span>Art</span>
+                            </div>
+                            <div class="interest-item">
+                                <i class="fas fa-book"></i>
+                                <span>Books</span>
+                            </div>
+                            <div class="interest-item">
+                                <i class="fas fa-hiking"></i>
+                                <span>Hiking</span>
+                            </div>
+                            <div class="interest-item">
+                                <i class="fas fa-music"></i>
+                                <span>Music</span>
+                            </div>
+                            <div class="interest-item">
+                                <i class="fas fa-gamepad"></i>
+                                <span>Gaming</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <footer class="footer">
+                <p>Let's create something amazing together! © 2023 Naomi Weatherford</p>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/naomi-weatherford-758385112/" target="_blank" class="social-link">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://github.com/astronaomical" target="_blank" class="social-link">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://codepen.io/astronaomical/" target="_blank" class="social-link">
+                        <i class="fab fa-codepen"></i>
+                    </a>
+                    <a href="https://www.instagram.com/astronaomical/" target="_blank" class="social-link">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.behance.net/astronaomical" target="_blank" class="social-link">
+                        <i class="fab fa-behance"></i>
+                    </a>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // Animación para las barras de habilidades
+        document.addEventListener('DOMContentLoaded', function() {
+            const skillBars = document.querySelectorAll('.skill-progress');
+            
+            // Función para animar las barras cuando son visibles
+            function animateBars() {
+                skillBars.forEach(bar => {
+                    const rect = bar.getBoundingClientRect();
+                    const isVisible = (rect.top <= window.innerHeight && rect.bottom >= 0);
+                    
+                    if (isVisible && !bar.classList.contains('animated')) {
+                        const width = bar.getAttribute('data-width');
+                        bar.style.width = width + '%';
+                        bar.classList.add('animated');
+                    }
+                });
+            }
+            
+            // Animar las barras al cargar la página
+            setTimeout(animateBars, 300);
+            
+            // Animar las barras al hacer scroll
+            window.addEventListener('scroll', animateBars);
+        });
+    </script>
+</body>
+</html>
